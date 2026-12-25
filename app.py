@@ -212,7 +212,7 @@ for i in gegenfaelle:
     zeilen.append({"Welt": C.WELT_NAMEN[i], "Thompson ohne Kontext": ev.zahl(th), "Zerlegung G = 5": ev.zahl(z["mittel"]["z5"][0]), "LinUCB α = 1": ev.zahl(z["mittel"]["linucb10"][0]),
                    "LinUCB / Thompson": ev.zahl(z["mittel"]["linucb10"][0] / th, 2) + "-fach", "Zerlegung / Thompson": ev.zahl(z["mittel"]["z5"][0] / th, 2) + "-fach"})
 st.dataframe(zeilen, hide_index=True, width="stretch")
-st.caption("Auch die Zerlegung kostet dann mehr: Jede Gruppe lernt für sich und sieht nur einen Teil der Runden.")
+st.caption("Auch die Zerlegung kostet dann mehr als Thompson ohne Kontext: Jede Gruppe lernt für sich und sieht nur einen Teil der Runden.")
 
 st.markdown("---")
 
