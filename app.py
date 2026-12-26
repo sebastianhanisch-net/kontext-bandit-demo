@@ -66,6 +66,19 @@ Weiter unten: das **Experiment** über viele Instanzen, die **Gegenprobe Zerlegu
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/lohnt-sich-die-tageszeit-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Ein Lagerroboter wählt immer wieder eine von mehreren **Ladestationen** und sieht nur, wie es an der gewählten ausgeht. Welche Station die beste ist, kann von der Uhrzeit abhängen. Eine Information, die man vor der Wahl sieht, heißt **Kontext**.
+
+Wer den Kontext mitlernt, hat mehr zu schätzen, und dieses Lernen kostet Versuche. Das lohnt sich erst, wenn der Kontext die beste Station wechselt und der so vermeidbare Verlust größer ist als diese Lernkosten. Die Demo vergleicht einen Roboter ohne Uhr, einen mit eigenen Zählern je Tagesabschnitt und **LinUCB**, das für jede Station eine einfache Regel über den Kontext lernt.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/lohnt-sich-die-tageszeit-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert LinUCB (und die beiden Vergleiche)", expanded=True):
     st.markdown(
         r"""
@@ -283,6 +296,26 @@ st.markdown(
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/lohnt-sich-die-tageszeit-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind Stationen, deren Erfolgswahrscheinlichkeit $p_k(x)$ linear vom Kontext $x$ abhängt. In jeder Runde sieht der Lerner $x_t$, wählt eine Station und beobachtet nur deren Ergebnis. Gesucht ist eine Wahlregel mit kleinem Regret $R_T$ gegenüber der besten Station je Kontext.
+
+| Symbol | Bedeutung |
+|---|---|
+| $x_t$, $d$ | Kontext in Runde $t$, ein Vektor der Länge eins mit $d$ Einträgen |
+| $k$, $a_t$ | Station; in Runde $t$ gewählte Station |
+| $p_k(x)$ | Erfolgswahrscheinlichkeit der Station $k$ im Kontext $x$ |
+| $s$, $\delta$ | Stärke der Kontextwirkung, Vorsprung der Station A |
+| $\phi_t$ | Merkmalsvektor: Kontext mit angehängter Eins |
+| $A_k$, $\hat\theta_k$ | Ridge-Statistik und geschätzte Koeffizienten der Station $k$ |
+| $\alpha$ | Gewicht des Unsicherheitsbonus bei LinUCB |
+| $r_{\text{fest}}$, $r_G$ | Regret je Runde der besten festen Station und der besten Wahl je Gruppe bei $G$ Gruppen |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/lohnt-sich-die-tageszeit-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Gegeben und gesucht.** In jeder Runde $t = 1, \dots, T$ sieht der Lerner den Kontext $x_t$ (Einheitsvektor, $d = 2$ oder $5$), wählt $a_t \in \{1,\dots,5\}$ und erhält $r_t \in \{0,1\}$ mit $P(r_t = 1) = p_{a_t}(x_t)$,
